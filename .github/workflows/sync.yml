@@ -1,0 +1,25 @@
+name: Tavzi 24x7 Auto Sync
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Auto Sync
+        env:
+          FB_PROJECT_ID: ${{ secrets.FB_PROJECT_ID }}
+          FB_API_KEY: ${{ secrets.FB_API_KEY }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          BK_KEY: ${{ secrets.BK_KEY }}
+        run: node sync.mjs
